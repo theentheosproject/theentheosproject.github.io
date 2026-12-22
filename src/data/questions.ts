@@ -80,7 +80,7 @@ export const questions: { id: string; title: string; items: Question[] }[] = [
         say: "No. Here it only shows whose work these pages point to. His site gives it a meaning of its own:",
         quote: { words: "An organization that connects to the work would carry it under the standard.", label: "theentheosproject.com/questions", href: `${HIS}/questions` },
       },
-      { id: "the-companion", ask: "What is the small door in the corner?", say: "A concept of how a helper could meet people here. Today it only finds things on this site. A helper is on the way, and the founder will introduce her when he is ready." },
+      { id: "the-companion", ask: "What is the small door in the corner?", say: "A concept of how a helper could meet people here. Today it only finds things on this site. No model is behind it, and nothing you type leaves this page." },
       {
         id: "privacy",
         ask: "What does this site keep about me?",

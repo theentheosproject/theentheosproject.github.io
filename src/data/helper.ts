@@ -3,8 +3,8 @@
  *
  * There is no model behind it, and nothing it is given leaves the page. It finds things on this site, gives the fixed
  * replies below, and shows the 988 line at once when someone sounds as if they are in trouble (src/lib/guard.ts).
- * The founder will introduce her when he is ready. Until then this says nothing about her: it is "the helper", and nothing more
- * may be added here, inferred or made up.
+ * It is "the helper", a concept, and nothing more. It says nothing about any helper the founder may have or plan: nothing
+ * about one may be added here, inferred or made up (the founder's request, through Christopher, Dec 22, 2026).
  */
 const HIS = "https://theentheosproject.com";
 
@@ -18,7 +18,7 @@ export interface FixedReply {
 export const helper = {
   title: "The helper",
   tag: "a concept",
-  what: "A helper for this home is on the way. The founder will introduce her when he is ready. This is only a concept: it does not speak for her or for him.",
+  what: "This is only a concept of how a helper could meet people on this site. It does not speak for The Entheos Project or its founder.",
   today: "For now, it finds things on this site.",
 
   open: "Open the helper, a concept",

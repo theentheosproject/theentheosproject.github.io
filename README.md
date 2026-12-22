@@ -26,8 +26,7 @@
 
 ## <img src="assets/icons/door-open.svg" width="24" height="24" alt=""> The small door in the corner
 
-A concept of how a helper could meet people here. A helper for this home is on the way, and the founder will introduce her when he is
-ready; this site does not speak for her or for him. Today it finds things on this site as you type and gives a few fixed replies that point to his pages.
+A concept of how a helper could meet people here; it does not speak for The Entheos Project or its founder. Today it finds things on this site as you type and gives a few fixed replies that point to his pages.
 There is no model behind it. If what someone types sounds like trouble, the 988 line comes up at once, above everything else.
 Every word it says is in [`src/data/helper.ts`](./src/data/helper.ts).
 

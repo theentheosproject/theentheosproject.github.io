@@ -25,8 +25,8 @@ This repository is a small website a friend, Christopher (drasticstatic on GitHu
 
 ## The companion
 
-- **It is a concept, and says so.** It is "the helper" and nothing more. The founder will introduce her when he is ready. Until then write
-  nothing about her anywhere: no history, voice, face, ability or promise, in a page, a comment, a test or a commit.
+- **It is a concept, and says so.** It is "the helper" and nothing more. Write nothing anywhere about any helper the founder may have or
+  plan: no name, initials, history, voice, face, ability or promise, in a page, a comment, a test or a commit (his request, Dec 22, 2026).
 - **No model and no request to any other site.** It searches the index the build writes, and gives the fixed replies in
   `helper.ts`, which only point to his pages.
 - **The 988 line comes first in it, while the person is still typing.** What it listens for is in `src/lib/guard.ts`. A false alarm is
