@@ -1,15 +1,21 @@
 import { site } from "@/data/site";
 
-/**
- * One line, the same on every page once the site is ready. While it is not,
- * the holding page says who set the place up in its own words, so this waits.
- */
 export default function SiteFooter() {
-  if (!site.ready) return null;
-
+  const { notAdvice, readOn, links } = site.foot;
   return (
-    <footer className="frame">
-      <p className="border-t border-rule py-6 text-sm text-ink-soft">{site.footer}</p>
+    <footer className="frame site-footer">
+      <p>
+        {notAdvice} {readOn} <time dateTime="2026-12-22">{site.read}</time>.
+      </p>
+      <ul>
+        {links.map((link) => (
+          <li key={link.href}>
+            <a href={link.href} className="text-link">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </footer>
   );
 }

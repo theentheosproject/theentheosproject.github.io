@@ -1,117 +1,36 @@
 /*
- * Every word and every setting of this site lives in this folder (src/data).
- * To change what the site says, change the text between the quote marks below
- * and save. Nothing else needs touching.
+ * Every word and every setting of this site lives in this file.
+ * To change what the site says, change the text between the quote marks and save.
  *
- *   site.ts     the name, the words, the links, the colours, and three switches
- *               (ready, indexable, supportAddress)
- *   work.ts     the list of work (empty until someone fills it)
- *   gallery.ts  the list of pictures (empty until someone fills it)
- *
- * The about, offer and links lists below each hold an example line that starts
- * with two slashes (//). A line that starts with // is a note and does not show
- * on the site. To use an example, remove the two slashes at its start, then
- * change the words between the quote marks.
+ * The rules for words are in AGENTS.md. In short: only his own published pages are
+ * a source, his words are quoted exactly with their page, no medical claim, and
+ * nothing here speaks for The Entheos Project.
  */
 
-export interface SiteLink {
-  /** The words people read, for example "Write to me". */
+const HIS = "https://theentheosproject.com";
+
+export interface Door {
+  /** The name of his page. */
   label: string;
-  /** Where the link goes: a web address, or a mailto: address. */
   href: string;
-  /** Optional: one short line under the link. */
-  note?: string;
+  /** What the page is. Words inside “ ” are his, copied exactly. */
+  note: string;
 }
 
-export interface Offer {
-  title: string;
-  text: string;
-}
-
-export interface Tone {
-  /** The four shades of this home's colour family. */
-  primary: string;
-  deep: string;
-  mid: string;
-  tint: string;
-  /** The two lighter shades used when a device is in dark mode. */
-  onDark: string;
-  onDarkSoft: string;
-}
-
-export interface Site {
-  name: string;
-  organisation: string;
-  language: string;
-  tagline: string;
-  about: string[];
-  offer: Offer[];
-  links: SiteLink[];
-  tone: Tone;
-  indexable: boolean;
-  ready: boolean;
-  supportAddress: string;
-  supportNetwork: string;
-  supportNote: string;
-  labels: {
-    about: string;
-    work: string;
-    gallery: string;
-    offer: string;
-    contact: string;
-    support: string;
-    empty: string;
-  };
-  holding: {
-    title: string;
-    lines: string[];
-    /** Who set the place up. {name} in the line is filled with a link to `by`. */
-    gift: { line: string; by: { name: string; href: string } };
-  };
-  notFound: { title: string; line: string; back: string };
-  footer: string;
-  ui: {
-    skip: string;
-    menu: string;
-    seeIt: string;
-    openPicture: string;
-    pictureCount: string;
-    closePicture: string;
-    previousPicture: string;
-    nextPicture: string;
-    ownAddress: string;
-    network: string;
-    copyAddress: string;
-    addressCopied: string;
-    supportHow: string;
-  };
-}
-
-export const site: Site = {
-  /* Who the site speaks for, and the organisation that holds it. */
+export const site = {
+  /** His project's name, as his own site writes it. */
   name: "The Entheos Project",
   organisation: "theentheosproject",
-  language: "en-GB",
+  address: "https://theentheosproject.github.io/",
+  language: "en-US",
 
-  /* One line under the name. Empty until its owner writes it. */
-  tagline: "",
+  /** false = search engines are asked not to list the site. It changes only on his word. */
+  indexable: false,
 
-  /* The about section: one entry per paragraph. Remove the two slashes to use the example. */
-  about: [
-    // "A first paragraph, in the owner's own words.",
-  ],
+  /** The day his pages were read for every quotation and note below. */
+  read: "December 22, 2026",
 
-  /* What is offered: a short title and a sentence or two for each. Remove the two slashes to use the example. */
-  offer: [
-    // { title: "A thing on offer", text: "What it is, said plainly." },
-  ],
-
-  /* The contact page is these links and nothing else. There is no form. Remove the two slashes to use the example. */
-  links: [
-    // { label: "A place to find me", href: "https://example.org/", note: "Optional: one short line." },
-  ],
-
-  /* The colour family. The whole site is drawn from these six values. */
+  /** The colour family, harbor. The whole site is drawn from these six values. */
   tone: {
     primary: "#0f6b96",
     deep: "#0b2a3a",
@@ -121,77 +40,71 @@ export const site: Site = {
     onDarkSoft: "#c2e4f5",
   },
 
-  /* false = search engines are told not to list the site. Change to true when it should be found. */
-  indexable: false,
-
-  /* false = every address shows the one quiet holding page. Change to true to show the real sections. */
-  ready: false,
-
-  /*
-   * The owner's own wallet address, and the network it is on. The support panel
-   * appears only when both are filled in, so nobody sends to the wrong network.
-   * While either one is empty, the panel is not on the site at all.
-   */
-  supportAddress: "",
-  supportNetwork: "",
-  /* Optional: one plain line of the owner's own, shown above the address. */
-  supportNote: "",
-
-  /* The headings of the sections, and the words in the menu. */
-  labels: {
-    about: "About",
-    work: "Work",
-    gallery: "Gallery",
-    offer: "What I offer",
-    contact: "Contact",
-    support: "Support",
-    /* Shown on a page that has nothing on it yet. */
-    empty: "Nothing is here yet.",
+  /** The first line of every page. It stays first. */
+  crisis: {
+    line: "In the US, call or text 988.",
+    call: "Call 988",
+    text: "Text 988",
+    page: { label: "His page for anyone who is struggling", href: `${HIS}/start` },
   },
 
-  /* The holding page, shown while ready is false. */
-  holding: {
-    title: "A place is being kept here.",
-    lines: [
-      "A website should sound like the person it speaks for, so this one waits for The Entheos Project.",
-      "Nothing is asked of anyone, and nothing is expected.",
-    ],
-    /* Leave {name} as it is: the site puts the link there. */
-    gift: {
-      line: "{name}, a friend, set this place up as a gift. Nothing here speaks for The Entheos Project yet, and The Entheos Project decides what stays.",
-      by: { name: "Christopher W", href: "https://github.com/drasticstatic" },
-    },
+  /** Said on every page. */
+  friend: {
+    before: "Set up by a friend (",
+    name: "drasticstatic",
+    href: "https://github.com/drasticstatic",
+    after: " on GitHub). Nothing here speaks for The Entheos Project.",
   },
 
-  /* The page shown for an address that does not exist. */
+  front: {
+    title: "The Entheos Project",
+    lead: "The work of David Wade Pope lives on his own site. This page is a door to it.",
+    quote: "Keep the walls. Build the doors.",
+    quoteFrom: { label: "theentheosproject.com/work", href: `${HIS}/work` },
+    door: { label: "Go to his site", address: "theentheosproject.com", href: `${HIS}/` },
+    roomsTitle: "On his own site",
+  },
+
+  doors: [
+    { label: "About", href: `${HIS}/about`, note: "Who he is, on his own page." },
+    { label: "Where the work stands", href: `${HIS}/status`, note: "“What is written, what is built, what is being stood up.”" },
+    { label: "The books", href: `${HIS}/books`, note: "By God’s Design, three books. “Nothing is for sale here yet.”" },
+    { label: "Foundations", href: `${HIS}/foundations`, note: "His teachings, one page each." },
+  ] satisfies Door[],
+
+  bgd: {
+    path: "/by-gods-design/",
+    label: "BGD, on his own pages",
+    title: "BGD, on his own pages",
+    lead: "This page holds no writing about BGD. It lists where he writes about it.",
+    umbrella: "The Entheos Project is the umbrella.",
+    half: "BGD Collective carries the social half.",
+    quoteFrom: { label: "theentheosproject.com/status", href: `${HIS}/status` },
+    doors: [
+      { label: "The books", href: `${HIS}/books`, note: "By God’s Design: “Archaeology of the Soul”, “The Answer Is Not the Person” and “The Entheos Project”. “Being prepared for publication.”" },
+      { label: "The Refuge", href: `${HIS}/refuge`, note: "His page. “Being stood up now.”" },
+      { label: "Breaking the Cycle", href: `${HIS}/cycle`, note: "His page. “Being stood up now.”" },
+      { label: "Operation Hands & Feet", href: `${HIS}/serve`, note: "His page about serving." },
+      { label: "Listen", href: `${HIS}/listen`, note: "His recordings." },
+      { label: "Questions people ask", href: `${HIS}/questions`, note: "His answers, and the words he uses." },
+    ] satisfies Door[],
+    back: "Back to the front door",
+  },
+
   notFound: {
     title: "This page is not here.",
     line: "The address may have changed, or it may never have been one.",
     back: "Go to the front page",
   },
 
-  /* The one line at the foot of every page once the site is ready. (The holding page says it in its own words.) */
-  footer: "This place was set up as a gift. The person it is for decides what stays.",
-
-  /*
-   * The small words on buttons and for screen readers. They rarely need changing.
-   * In pictureCount, {n} and {total} are filled in by the site: leave them as they are.
-   */
-  ui: {
-    skip: "Skip to the page",
-    menu: "Pages",
-    seeIt: "See it",
-    openPicture: "Open the picture",
-    pictureCount: "Picture {n} of {total}",
-    closePicture: "Close the picture",
-    previousPicture: "Previous picture",
-    nextPicture: "Next picture",
-    ownAddress: "My own address",
-    network: "Network",
-    copyAddress: "Copy address",
-    addressCopied: "Address copied",
-    /* The plain note under the address. It says what the panel does and does not do. */
-    supportHow:
-      "To send something, paste this address into your own wallet. This page does not connect to a wallet, hold anything or take a payment. Read the address back before you send, because a transfer cannot be undone.",
+  foot: {
+    notAdvice: "Nothing on this page is medical advice.",
+    readOn: "His pages were read on",
+    links: [
+      { label: "This home on GitHub", href: "https://github.com/theentheosproject" },
+      { label: "The record of what was done here", href: "https://theentheosproject.github.io/changelog-astro-public/" },
+    ],
   },
+
+  ui: { skip: "Skip to the page" },
 };

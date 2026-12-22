@@ -1,26 +1,38 @@
-import Holding from "@/components/Holding";
-import PageTitle from "@/components/PageTitle";
-import About from "@/components/sections/About";
-import Work from "@/components/sections/Work";
-import GallerySection from "@/components/sections/GallerySection";
-import Offer from "@/components/sections/Offer";
-import Contact from "@/components/sections/Contact";
-import Support from "@/components/sections/Support";
+import Link from "next/link";
+import DoorList from "@/components/DoorList";
+import HisWords from "@/components/HisWords";
 import { site } from "@/data/site";
 
-/* The front page: every section, in order. A section with nothing in it does not appear. */
+/* The front page: his name for it, his words, one large door to his site, and a few smaller ones. */
 export default function HomePage() {
-  if (!site.ready) return <Holding />;
-
+  const { front, doors, bgd } = site;
   return (
-    <>
-      <PageTitle title={site.name} lead={site.tagline} />
-      <About />
-      <Work />
-      <GallerySection />
-      <Offer />
-      <Contact />
-      <Support />
-    </>
+    <div className="frame front">
+      <div className="threshold">
+        <div className="threshold-words">
+          <h1>{front.title}</h1>
+          <p className="lead">{front.lead}</p>
+          <HisWords words={[front.quote]} from={front.quoteFrom} />
+        </div>
+        <a href={front.door.href} className="great-door">
+          <span className="great-door-light" aria-hidden="true">
+            <span className="great-door-leaf" />
+          </span>
+          <span className="great-door-words">
+            <span className="great-door-label">{front.door.label}</span>
+            <span className="great-door-address">{front.door.address}</span>
+          </span>
+        </a>
+      </div>
+      <section aria-labelledby="rooms">
+        <h2 id="rooms">{front.roomsTitle}</h2>
+        <DoorList doors={doors} />
+        <p className="aside-link">
+          <Link href={bgd.path} className="text-link">
+            {bgd.label}
+          </Link>
+        </p>
+      </section>
+    </div>
   );
 }

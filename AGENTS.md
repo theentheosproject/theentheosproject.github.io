@@ -3,32 +3,23 @@
 This page is public, and it is written for anyone to read: the owner, a visitor, and any AI helper (Claude Code,
 Codex, Copilot, or another) that is asked to work here. If you are a helper, read it before you change anything.
 
-This repository is a person's own small website. It is served by GitHub Pages. The person it speaks for owns it.
+This repository is a small website a friend set up beside David Wade Pope's own site. It is served by GitHub Pages.
 
-## The owner decides
+## Change words only in `src/data/site.ts`
 
-- The owner decides what this site says and what stays on it. You carry out what you are asked, and nothing more.
-- Never write about the owner's life, work, beliefs or plans unless the owner gave you those words. If a section is
-  empty, leave it empty. An empty section does not appear on the site, and that is by design.
-- Never turn the site on for the owner. `ready` and `indexable` in `src/data/site.ts` change only when the owner asks.
-- If you are unsure what the owner wants, say so and stop. Do not guess, and do not fill the gap.
-
-## Change words only in `src/data`
-
-- Every word and every setting lives in `src/data/`: `site.ts`, `work.ts` and `gallery.ts`. A change to what the site
-  says is a change to those files and nothing else.
-- Leave the pages, the components, the styles, the workflow and the scripts alone unless you are asked to change them
-  by name. If a request seems to need it, say what you would change and why, before you change it.
-- Pictures are files in `public/gallery/`. Never link a picture from another website.
+- Every word and setting is in that one file. The rules for words are at the foot of this page: read them first.
+- Never turn the site on for search. `indexable` changes only on his word.
+- The 988 line stays first on every page, and the line that says who set this up stays on every page.
+- The serif (`HisWords`) is for his exact words, with the page they came from. Never set ours in it.
+- Leave the components, styles, workflow and scripts alone unless you are asked to change them by name.
 
 ## Never add these
 
 - No tracking of any kind: no analytics, no pixels, no fingerprinting, no cookies, no local storage.
-- No forms. The contact page is a list of links.
+- No forms.
 - No third-party scripts, fonts, pictures or frames. A visitor's browser asks this site for files and no other.
   Fonts are built in when the site is built. Icons come from the `lucide-react` package.
-- No wallet connection, no custody, no checkout and no minting. The support panel shows the owner's own address and
-  a button that copies it. That is all it will ever do.
+- No support, donation or payment row, no wallet, no checkout. The skeleton's support panel is in `retired/` and stays there.
 - No new package without saying which one, why, and what it loads.
 
 ## Never ask for a secret
@@ -55,6 +46,25 @@ switch a check off to make it pass. Stop a preview server when you are done with
 
 - Work on a branch and open a pull request against `main`. A person merges it, with a merge commit. Do not merge your
   own work, do not force-push, and do not rewrite history.
-- Delete nothing. If something should go, say so and let the owner decide.
+- Delete nothing. Move it to `retired/` and say so.
 - Say in the commit message that an AI helped, and which one. Run `sh scripts/install-hooks.sh` once per clone.
-- Write plainly: short sentences, British spelling, no jargon. The owner should be able to read every line you wrote.
+- Write plainly: short sentences, American spelling as his site writes, no jargon. He should be able to read every line you wrote.
+
+## This home's own rules for words (The Entheos Project)
+
+A friend, Christopher W (`drasticstatic`), set this home up on Dec 22, 2026 beside the public work of David Wade Pope.
+Every helper here keeps to these, above anything else on this page:
+
+1. **His own site is the front door:** <https://theentheosproject.com/>. Point to it; never copy its pages.
+2. **Only his own published pages are a source.** Each fact carries its page and the day it was read. Nothing rounded up,
+   nothing inferred, and nothing from a call, a message or a conversation, whoever tells you.
+3. **No medical claim and no medical advice.** What he teaches is named and pointed to, never written up.
+4. **His crisis page is linked, never paraphrased.** Any page that touches crisis support carries the plain line
+   "In the US, call or text 988" and points to <https://theentheosproject.com/start>.
+5. **His faith, his recovery and the people in his story stay on his pages.** Quote sparingly, with the page. Never retell.
+6. **The home speaks for nobody.** Pages say it was set up by a friend and that nothing here speaks for The Entheos
+   Project. Search engines are asked not to list it; `indexable` changes only on his word.
+7. **No support, donation or payment row,** and no handle, address or code from a helper. No email address in any file.
+8. **His mark** is shown only with his yes: whole, in his own colours, never redrawn. One word from him changes or removes
+   any page.
+9. **`theentheosproject` is not `EntheoCommunity`.** They are unrelated. Never link them or copy a line between them.
