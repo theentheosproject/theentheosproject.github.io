@@ -59,6 +59,20 @@ WHY = {
 }
 
 
+def srcset_urls(value):
+    """Every address in a srcset, read as a browser reads it: an address runs to the next space, so a comma inside one
+    (a data: picture has them) does not end it. A comma at its end, or after its size, does."""
+    found, rest = [], value.lstrip(" \t\n\r\f,")
+    while rest:
+        url, _, rest = rest.partition(" ") if " " in rest else (rest, "", "")
+        ended = url.endswith(",")
+        found.append(url.rstrip(","))
+        if not ended:
+            rest = rest.partition(",")[2]
+        rest = rest.lstrip(" \t\n\r\f,")
+    return [url for url in found if url]
+
+
 def css_refs(text):
     """Every address a piece of CSS fetches: url(...) and @import."""
     found = [url.strip() for _, url in CSS_URL.findall(text) if url.strip()]
@@ -101,9 +115,8 @@ class Page(HTMLParser):
                 self.refs.append(("follow", tag, value))
             elif (tag, name) in LOADS:
                 if name in ("srcset", "imagesrcset"):
-                    for part in value.split(","):
-                        if part.strip():
-                            self.refs.append(("load", tag, part.strip().split()[0]))
+                    for url in srcset_urls(value):
+                        self.refs.append(("load", tag, url))
                 else:
                     self.refs.append(("load", tag, value))
             elif name == "style":
