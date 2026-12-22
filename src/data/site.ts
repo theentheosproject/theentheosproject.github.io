@@ -102,6 +102,7 @@ export const site = {
     readOn: "His pages were read on",
     links: [
       { label: "This home on GitHub", href: "https://github.com/theentheosproject" },
+      { label: "Play the pictures again", href: "/replay/" },
       { label: "The record of what was done here", href: "https://theentheosproject.github.io/changelog-astro-public/" },
     ],
   },

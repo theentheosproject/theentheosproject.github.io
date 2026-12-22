@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/data/site";
 
 export default function SiteFooter() {
@@ -10,9 +11,9 @@ export default function SiteFooter() {
       <ul>
         {links.map((link) => (
           <li key={link.href}>
-            <a href={link.href} className="text-link">
+            <Link href={link.href} className="text-link">
               {link.label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

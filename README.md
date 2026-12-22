@@ -20,7 +20,7 @@
 
 ## <img src="assets/icons/compass.svg" width="24" height="24" alt=""> TL;DR
 
-1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** A website of two small pages. The front page puts 988 first, then one large door to [theentheosproject.com](https://theentheosproject.com/). The second lists his own pages about BGD.
+1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** A website of three small pages. The front page puts 988 first, then one large door to [theentheosproject.com](https://theentheosproject.com/). The second lists his own pages about BGD. The third plays the pictures from the GitHub page again.
 2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** Anyone who looks for The Entheos Project on GitHub. His own site is the place to go.
 3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Go to [his site](https://theentheosproject.com/). If you are struggling: in the US, call or text 988. [His page](https://theentheosproject.com/start).
 
@@ -82,7 +82,7 @@ python3 -I scripts/check-links.py   # every link and file in out/ resolves; noth
 | Path | What it holds |
 | --- | --- |
 | [`src/data/site.ts`](./src/data/site.ts) | every word and setting |
-| [`src/app/`](./src/app) | the pages: `/`, `/by-gods-design/` and the page for a wrong address |
+| [`src/app/`](./src/app) | the pages: `/`, `/by-gods-design/`, `/replay/` (written by `my-template`'s `make-replay.py`: run it again, never edit it) and the page for a wrong address |
 | [`src/components/`](./src/components) | the 988 line, the header, his words, the list of doors, the footer |
 | [`src/fonts/`](./src/fonts) | the two typefaces, their licences and where they came from. The serif is used for his words and nothing else |
 | [`retired/`](./retired) | the parts of the skeleton this home does not use, kept as text and never built |
