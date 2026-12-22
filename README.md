@@ -16,17 +16,24 @@
 
 </div>
 
-**Set up by a friend ([drasticstatic](https://github.com/drasticstatic) on GitHub).** Nothing here speaks for The Entheos Project.
+**Set up by a friend, Christopher ([drasticstatic](https://github.com/drasticstatic) on GitHub).** Nothing here speaks for The Entheos Project.
 
 ## <img src="assets/icons/compass.svg" width="24" height="24" alt=""> TL;DR
 
-1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** A website of three small pages. The front page puts 988 first, then one large door to [theentheosproject.com](https://theentheosproject.com/). The second lists his own pages about BGD. The third plays the pictures from the GitHub page again.
+1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** A small website. The front page puts 988 first, then one large door to [theentheosproject.com](https://theentheosproject.com/). The second lists his own pages about BGD. [Questions](https://theentheosproject.github.io/questions/) gives short answers that lead to his pages, and one page plays the pictures from the GitHub page again.
 2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** Anyone who looks for The Entheos Project on GitHub. His own site is the place to go.
 3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Go to [his site](https://theentheosproject.com/). If you are struggling: in the US, call or text 988. [His page](https://theentheosproject.com/start).
 
+## <img src="assets/icons/door-open.svg" width="24" height="24" alt=""> The small door in the corner
+
+A concept of how a helper could meet people here. A helper for this home is on the way, and the founder will introduce her when he is
+ready; this site does not speak for her or for him. Today it finds things on this site as you type and gives a few fixed replies that point to his pages.
+There is no model behind it. If what someone types sounds like trouble, the 988 line comes up at once, above everything else.
+Every word it says is in [`src/data/helper.ts`](./src/data/helper.ts).
+
 ## <img src="assets/icons/pencil-line.svg" width="24" height="24" alt=""> Change the words
 
-Every word, link and colour is in one file, [`src/data/site.ts`](./src/data/site.ts). Press the pencil on GitHub, change the
+Every word, link and colour is in [`src/data/`](./src/data): `site.ts` for the pages, `questions.ts` for the questions, `helper.ts` for the companion. Press the pencil on GitHub, change the
 words between the quote marks, and commit. Before you do, read the rules in [`AGENTS.md`](./AGENTS.md): only his own
 published pages are a source, his words are quoted exactly with their page, and no page makes a medical claim.
 
@@ -64,7 +71,8 @@ organisation from its settings. Words that were public once can stay in copies o
 
 ## <img src="assets/icons/shield-check.svg" width="24" height="24" alt=""> What it never does
 
-- No forms, sign-in, cookies, analytics or trackers, and no support, donation or payment row.
+- No sign-in, cookies, analytics or trackers, and no support, donation or payment row.
+- Nothing typed into the small door in the corner leaves the page. One thing is remembered, in the visitor's own browser: whether it is open or minimized.
 - A visitor's browser asks this site for its files and no other site for anything.
 - It holds no copy of his writing, only short quotations with their page.
 
@@ -75,14 +83,16 @@ Next.js 16, React 19, Tailwind 4 and TypeScript, written out as plain files and 
 ```sh
 npm ci                              # install, exactly as package-lock.json says
 npm run lint
-npm run build                       # writes the site to out/
+npm test                            # who is heard as being in trouble, and what is found
+npm run build                       # writes the site to out/, and the companion's index to out/pagefind/
 python3 -I scripts/check-links.py   # every link and file in out/ resolves; nothing loads from elsewhere
 ```
 
 | Path | What it holds |
 | --- | --- |
-| [`src/data/site.ts`](./src/data/site.ts) | every word and setting |
-| [`src/app/`](./src/app) | the pages: `/`, `/by-gods-design/`, `/replay/` (written by `my-template`'s `make-replay.py`: run it again, never edit it) and the page for a wrong address |
+| [`src/data/`](./src/data) | every word and setting |
+| [`src/lib/`](./src/lib) | what the companion listens for (`guard.ts`), what it can find (`records.ts`) and how (`search.ts`) |
+| [`src/app/`](./src/app) | the pages: `/`, `/questions/`, `/by-gods-design/`, `/replay/` (written by `my-template`'s `make-replay.py`: run it again, never edit it) and the page for a wrong address |
 | [`src/components/`](./src/components) | the 988 line, the header, his words, the list of doors, the footer |
 | [`src/fonts/`](./src/fonts) | the two typefaces, their licences and where they came from. The serif is used for his words and nothing else |
 | [`retired/`](./retired) | the parts of the skeleton this home does not use, kept as text and never built |

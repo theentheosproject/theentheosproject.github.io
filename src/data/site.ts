@@ -50,7 +50,7 @@ export const site = {
 
   /** Said on every page. */
   friend: {
-    before: "Set up by a friend (",
+    before: "Set up by a friend, Christopher (",
     name: "drasticstatic",
     href: "https://github.com/drasticstatic",
     after: " on GitHub). Nothing here speaks for The Entheos Project.",
@@ -92,9 +92,10 @@ export const site = {
   },
 
   notFound: {
-    title: "This page is not here.",
-    line: "The address may have changed, or it may never have been one.",
-    back: "Go to the front page",
+    title: "Nobody is lost here.",
+    line: "There is no page at this address. The door back is open.",
+    door: { label: "Back to the front door", note: "theentheosproject.github.io" },
+    others: "Or go straight to:",
   },
 
   foot: {
@@ -106,6 +107,9 @@ export const site = {
       { label: "The record of what was done here", href: "https://theentheosproject.github.io/changelog-astro-public/" },
     ],
   },
+
+  /** The rooms of this site, in the bar. */
+  nav: { label: "Rooms", front: "Front door", bgd: "BGD" },
 
   ui: { skip: "Skip to the page" },
 };

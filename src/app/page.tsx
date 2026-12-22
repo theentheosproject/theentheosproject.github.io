@@ -1,6 +1,7 @@
 import Link from "next/link";
 import DoorList from "@/components/DoorList";
 import HisWords from "@/components/HisWords";
+import { questionsText } from "@/data/questions";
 import { site } from "@/data/site";
 
 /* The front page: his name for it, his words, one large door to his site, and a few smaller ones. */
@@ -30,6 +31,9 @@ export default function HomePage() {
         <p className="aside-link">
           <Link href={bgd.path} className="text-link">
             {bgd.label}
+          </Link>
+          <Link href={questionsText.path} className="text-link">
+            {questionsText.label}
           </Link>
         </p>
       </section>
