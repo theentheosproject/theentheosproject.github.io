@@ -41,5 +41,6 @@ test("every record has its own id and leads somewhere allowed", () => {
 test("quotations stay short, and 988 stays in its plain words", () => {
   for (const q of questions.flatMap((g) => g.items)) if (q.quote) assert.ok(q.quote.words.split(/\s+/).length < 15, q.id);
   assert.equal(site.crisis.line, "In the US, call or text 988.");
-  assert.match(helper.what, /The founder will introduce her when he is ready/);
+  assert.match(helper.what, /only a concept of how a helper could meet people on this site/);
+  assert.match(helper.what, /does not speak for The Entheos Project or its founder/);
 });
