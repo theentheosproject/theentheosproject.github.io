@@ -7,7 +7,7 @@ This repository is a small website a friend, Christopher (drasticstatic on GitHu
 
 ## Change words only in `src/data`
 
-- Every word and setting is there: `site.ts`, `questions.ts` and `helper.ts` (the companion). The rules for words are at the foot of this page: read them first.
+- Every word and setting is there: `site.ts`, `questions.ts`, `give.ts` (the Give page and window) and `helper.ts` (the companion). The rules for words are at the foot of this page: read them first.
 - Never turn the site on for search. `indexable` changes only on his word.
 - The 988 line stays first on every page, and the line that says who set this up stays on every page.
 - The serif (`HisWords`) is for his exact words, with the page they came from. Never set ours in it.
@@ -20,7 +20,9 @@ This repository is a small website a friend, Christopher (drasticstatic on GitHu
 - No forms.
 - No third-party scripts, fonts, pictures or frames. A visitor's browser asks this site for files and no other.
   Fonts are built in when the site is built. Icons come from the `lucide-react` package.
-- No support, donation or payment row, no wallet, no checkout. The skeleton's support panel is in `retired/` and stays there.
+- No wallet, no checkout, no payment of any kind. The Give page and window show `src/data/give.ts` and nothing else (changed on Dec 24, 2026;
+  see rule 7 below). The skeleton's support panel is in `retired/` and stays there.
+- No embedded player. His video is a still picture that links to YouTube.
 - No new package without saying which one, why, and what it loads.
 
 ## The companion
@@ -76,7 +78,9 @@ Every helper here keeps to these, above anything else on this page:
 5. **His faith, his recovery and the people in his story stay on his pages.** Quote sparingly, with the page. Never retell.
 6. **The home speaks for nobody.** Pages say it was set up by a friend, Christopher (drasticstatic on GitHub), and that nothing here speaks for The Entheos
    Project. Search engines are asked not to list it; `indexable` changes only on his word.
-7. **No support, donation or payment row,** and no handle, address or code from a helper. No email address in any file.
+7. **A place to give, kept empty until he fills it** (Christopher, Dec 24, 2026; before that day there was none). `/give/` and the
+   window at the foot of every page say that no way to give is published. One goes in only when his own site names it, with that
+   page and the day it was read. No handle, address or code from a helper, and never an ask. No email address in any file.
 8. **His mark** is shown to his standard: whole, in his own colours, never redrawn. One word from him changes or removes
    any page.
 9. **Look-alike names are not his.** Other groups, books and projects use a similar name. Never link to one, and never copy

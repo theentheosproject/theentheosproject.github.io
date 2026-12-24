@@ -272,6 +272,134 @@
     color: var(--tone-on-dark-soft);
   }
 
+  /* His video: a still picture and a link. No player. */
+  .video {
+    margin-bottom: 3.5rem;
+  }
+  .video-row {
+    display: grid;
+    gap: 1rem 2.5rem;
+    margin-top: 1rem;
+  }
+  @media (min-width: 44rem) {
+    .video-row {
+      grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+      align-items: end;
+    }
+  }
+  .video-still {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: 0.75rem;
+  }
+  .video-still img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .video-play {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 1px solid var(--tone-on-dark);
+    border-radius: 999px;
+    background: var(--tone-deep);
+  }
+  .video-play::after {
+    content: "";
+    position: absolute;
+    inset: 32% 28% 32% 38%;
+    background: var(--tone-tint);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  .video-title {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .video-open {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .video-link:hover .video-open {
+    text-decoration-thickness: 2px;
+  }
+  .video-note {
+    max-width: 32rem;
+    color: var(--ink-soft);
+  }
+
+  /* Giving: what the page and the window share, then the page, then the window. */
+  .give-kept,
+  .give-ways li {
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+  }
+  .give-ways {
+    display: grid;
+    gap: 1rem;
+  }
+  .give-small,
+  .give-foot {
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+  }
+  .give-page {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 40rem;
+    margin-top: 2rem;
+  }
+  .give {
+    width: min(32rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: 1px solid var(--accent);
+    border-radius: 1rem;
+    background: var(--ground);
+    color: var(--ink);
+    font-size: 1rem;
+  }
+  .give::backdrop {
+    background: color-mix(in oklab, var(--night) 62%, transparent);
+  }
+  .give-card {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+  .give-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .give-head h2 {
+    font-size: 1.75rem;
+  }
+  .give-close {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent-ink);
+    cursor: pointer;
+  }
+  .give-close:hover {
+    background: var(--surface);
+  }
+
   .doors {
     margin-top: 1rem;
     border-top: 1px solid var(--rule);
@@ -390,6 +518,11 @@
     flex-wrap: wrap;
     gap: 0.25rem 1.5rem;
   }
+}
+
+/* While the Give window is open, the page behind it holds still. */
+html:has(dialog.give[open]) {
+  overflow: hidden;
 }
 
 /* Motion: the door opens once when the page does, and a little wider for a hand on it. None for anyone who asked for less. */

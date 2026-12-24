@@ -3,6 +3,7 @@
  * The build's index (scripts/build-search.mjs) and the page's own lookup read this one list. Nothing of his site is
  * indexed: his pages are found by the few words this site uses to point at them.
  */
+import { give } from "../data/give.ts";
 import { questions, questionsText } from "../data/questions.ts";
 import { site } from "../data/site.ts";
 
@@ -23,6 +24,8 @@ export function records(): Found[] {
     { id: "questions", title: questionsText.title, text: questionsText.lead, url: questionsText.path, his: false, also: "faq ask answers help" },
     { id: "bgd", title: site.bgd.label, text: site.bgd.lead, url: site.bgd.path, his: false, also: "by god's design collective umbrella" },
     { id: "replay", title: "Play it again", text: "The moving pictures from this home’s GitHub page, each with a button.", url: "/replay/", his: false, also: "banner constellation mark animation video" },
+    { id: "give", title: give.title, text: give.ways.length ? give.lead : give.kept, url: give.path, his: false, also: "donate donation gift support fund money" },
+    { id: "video", title: site.video.title, text: site.video.channel, url: "/#video", his: false, also: "video youtube watch new" },
   ];
   for (const group of questions)
     for (const q of group.items)
