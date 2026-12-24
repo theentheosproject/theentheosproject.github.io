@@ -20,7 +20,7 @@
 
 ## <img src="assets/icons/compass.svg" width="24" height="24" alt=""> TL;DR
 
-1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** A small website. The front page puts 988 first, then one large door to [theentheosproject.com](https://theentheosproject.com/). The second lists his own pages about BGD. [Questions](https://theentheosproject.github.io/questions/) gives short answers that lead to his pages, and one page plays the pictures from the GitHub page again.
+1. <img src="assets/icons/sprout.svg" width="16" height="16" alt=""> **What this is.** A small website. The front page puts 988 first, then one large door to [theentheosproject.com](https://theentheosproject.com/). The second lists his own pages about BGD. The front page also links to his new video on YouTube. [Give](https://theentheosproject.github.io/give/) is a kept place: no way to give is published yet. [Questions](https://theentheosproject.github.io/questions/) gives short answers that lead to his pages, and one page plays the pictures from the GitHub page again.
 2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** Anyone who looks for The Entheos Project on GitHub. His own site is the place to go.
 3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Go to [his site](https://theentheosproject.com/). If you are struggling: in the US, call or text 988. [His page](https://theentheosproject.com/start).
 
@@ -32,7 +32,7 @@ Every word it says is in [`src/data/helper.ts`](./src/data/helper.ts).
 
 ## <img src="assets/icons/pencil-line.svg" width="24" height="24" alt=""> Change the words
 
-Every word, link and colour is in [`src/data/`](./src/data): `site.ts` for the pages, `questions.ts` for the questions, `helper.ts` for the companion. Press the pencil on GitHub, change the
+Every word, link and colour is in [`src/data/`](./src/data): `site.ts` for the pages, `questions.ts` for the questions, `give.ts` for the Give page and window, `helper.ts` for the companion. Press the pencil on GitHub, change the
 words between the quote marks, and commit. Before you do, read the rules in [`AGENTS.md`](./AGENTS.md): only his own
 published pages are a source, his words are quoted exactly with their page, and no page makes a medical claim.
 
@@ -70,7 +70,7 @@ organisation from its settings. Words that were public once can stay in copies o
 
 ## <img src="assets/icons/shield-check.svg" width="24" height="24" alt=""> What it never does
 
-- No sign-in, cookies, analytics or trackers, and no support, donation or payment row.
+- No sign-in, cookies, analytics or trackers. It takes no payment and holds nothing: the Give page and window are an empty place until he names a way to give.
 - Nothing typed into the small door in the corner leaves the page. One thing is remembered, in the visitor's own browser: whether it is open or minimized.
 - A visitor's browser asks this site for its files and no other site for anything.
 - It holds no copy of his writing, only short quotations with their page.

@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 
 /* The front page: his name for it, his words, one large door to his site, and a few smaller ones. */
 export default function HomePage() {
-  const { front, doors, bgd } = site;
+  const { front, doors, bgd, video } = site;
   return (
     <div className="frame front">
       <div className="threshold">
@@ -25,6 +25,23 @@ export default function HomePage() {
           </span>
         </a>
       </div>
+      <section aria-labelledby="video" className="video">
+        <h2 id="video">{video.sectionTitle}</h2>
+        <div className="video-row">
+          <a href={video.href} className="video-link">
+            <span className="video-still">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a static export: no image server */}
+              <img src={video.still.src} alt="" width={video.still.width} height={video.still.height} loading="lazy" />
+              <span className="video-play" aria-hidden="true" />
+            </span>
+            <span className="video-title">{video.title}</span>
+            <span className="video-open">{video.open}</span>
+          </a>
+          <p className="video-note">
+            {video.channel} {video.off}
+          </p>
+        </div>
+      </section>
       <section aria-labelledby="rooms">
         <h2 id="rooms">{front.roomsTitle}</h2>
         <DoorList doors={doors} />

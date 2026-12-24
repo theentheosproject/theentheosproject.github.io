@@ -65,6 +65,18 @@ export const site = {
     roomsTitle: "On his own site",
   },
 
+  /** His own video, as a still picture that links to YouTube. No player: nothing loads from YouTube until someone goes there. */
+  video: {
+    sectionTitle: "His new video",
+    title: "Intentions of the Work",
+    href: "https://www.youtube.com/watch?v=osaw_XGLUq8",
+    open: "Watch it on YouTube",
+    channel: "On his own channel, David Wade Pope. The link was read on December 24, 2026.",
+    off: "One word from him and it comes off this page.",
+    /** From YouTube, once: see PROVENANCE.md. All rights are his. */
+    still: { src: "/intentions-of-the-work.jpg", width: 1280, height: 720 },
+  },
+
   doors: [
     { label: "About", href: `${HIS}/about`, note: "Who he is, on his own page." },
     { label: "Where the work stands", href: `${HIS}/status`, note: "“What is written, what is built, what is being stood up.”" },
