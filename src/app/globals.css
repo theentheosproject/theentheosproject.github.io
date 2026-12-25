@@ -550,7 +550,7 @@ html:has(dialog.give[open]) {
   .companion-rest {
     position: fixed;
     right: max(1rem, env(safe-area-inset-right));
-    bottom: max(1rem, env(safe-area-inset-bottom));
+    bottom: calc(var(--nav-foot, 0px) + max(1rem, env(safe-area-inset-bottom)));
     z-index: 20;
     display: flex;
     align-items: center;
@@ -566,6 +566,12 @@ html:has(dialog.give[open]) {
   }
   /* On a phone the tag would lie over the words behind it. The door says its name when it opens. */
   @media (max-width: 40rem) {
+    .companion-tag {
+      display: none;
+    }
+  }
+  /* Nor in a low window, where it would lie over the great door's own link. */
+  @media (max-height: 48rem) {
     .companion-tag {
       display: none;
     }
@@ -649,12 +655,12 @@ html:has(dialog.give[open]) {
   .companion {
     position: fixed;
     right: max(1rem, env(safe-area-inset-right));
-    bottom: max(1rem, env(safe-area-inset-bottom));
+    bottom: calc(var(--nav-foot, 0px) + max(1rem, env(safe-area-inset-bottom)));
     z-index: 20;
     display: flex;
     flex-direction: column;
     width: 23rem;
-    max-height: min(40rem, calc(100dvh - 5rem));
+    max-height: min(40rem, calc(100dvh - var(--nav-foot, 0px) - 5rem));
     overflow: hidden;
     border: 1px solid var(--accent);
     border-radius: 1rem;
@@ -895,6 +901,7 @@ html:has(dialog.give[open]) {
       right: 0;
       bottom: 0;
       left: 0;
+      z-index: 35; /* over the bar at the foot */
       width: auto;
       max-height: 78dvh;
       border-width: 1px 0 0;
@@ -944,4 +951,30 @@ html:has(dialog.give[open]) {
   .companion-light {
     transition: none;
   }
+}
+
+/*
+ * The cookie, up and down, and the bar at the foot (src/styles/cookie.css, nav.css and bar.css): harbor, like
+ * everything here. The companion rests above the bar, and "More below" stays under the companion.
+ */
+:root {
+  --cookie-dough: var(--surface);
+  --cookie-edge: var(--accent);
+  --cookie-chip: var(--accent-ink);
+  --cookie-line: 1.4;
+  --cookie-plate: color-mix(in oklab, var(--ground) 80%, transparent);
+  --cookie-bg: var(--ground);
+  --cookie-ink: var(--ink);
+  --cookie-muted: var(--ink-soft);
+  --cookie-rule: var(--rule);
+  --cookie-accent: var(--accent-ink);
+  --cookie-on-accent: var(--ground);
+  --cookie-focus: var(--accent-ink);
+  --cookie-font: var(--font-text-face), system-ui, sans-serif;
+  --cookie-radius: 1rem;
+  --cookie-backdrop: color-mix(in oklab, var(--night) 55%, transparent);
+}
+
+.nav-cue {
+  z-index: 15;
 }

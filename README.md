@@ -71,7 +71,7 @@ organisation from its settings. Words that were public once can stay in copies o
 ## <img src="assets/icons/shield-check.svg" width="24" height="24" alt=""> What it never does
 
 - No sign-in, cookies, analytics or trackers. It takes no payment and holds nothing: the Give page and window are an empty place until he names a way to give.
-- Nothing typed into the small door in the corner leaves the page. One thing is remembered, in the visitor's own browser: whether it is open or minimized.
+- Nothing typed into the small door in the corner leaves the page. One thing is remembered, in the visitor's own browser: whether it is open or minimized. The cookie at the foot of every page (a drawing) shows it, from `src/data/remembers.ts`, with one button that asks the site not to remember; `python3 -I scripts/check-remembers.py .` checks the list.
 - A visitor's browser asks this site for its files and no other site for anything.
 - It holds no copy of his writing, only short quotations with their page.
 

@@ -9,15 +9,19 @@ import { inTrouble } from "@/lib/guard";
 import type { Found } from "@/lib/records";
 import { lookUp, search, warmUp } from "@/lib/search";
 
-/* ---- the one thing remembered, in this browser only: is the companion open, or minimized? */
+/* ---- the one thing remembered, in this browser only: is the companion open, or minimized? Not kept, and not read, for a
+   visitor who has asked this site not to remember (the cookie at the foot of the page), or whose browser asks it. */
 type State = "new" | "open" | "minimized";
 const KEY = "theentheosproject-companion";
+const ANSWER = "theentheosproject-remember";
+const mayKeep = () =>
+  (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl !== true && window.localStorage.getItem(ANSWER) !== "no";
 let now: State | null = null;
 const listeners = new Set<() => void>();
 function read(): State {
   if (now) return now;
   try {
-    const kept = window.localStorage.getItem(KEY);
+    const kept = mayKeep() ? window.localStorage.getItem(KEY) : null;
     now = kept === "open" || kept === "minimized" ? kept : "new";
   } catch {
     now = "new";
@@ -27,7 +31,7 @@ function read(): State {
 function keep(state: State) {
   now = state;
   try {
-    window.localStorage.setItem(KEY, state);
+    if (mayKeep()) window.localStorage.setItem(KEY, state);
   } catch {
     /* storage is blocked: the choice lasts until the page is closed */
   }

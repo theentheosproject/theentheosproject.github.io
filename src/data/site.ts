@@ -120,6 +120,18 @@ export const site = {
     ],
   },
 
+  /** The bar that stays at the foot of the window. 988 is first there too. */
+  bar: {
+    label: "Always at hand",
+    links: [
+      { label: "Call 988", href: "tel:988" },
+      { label: "Front door", href: "/" },
+      { label: "Give", href: "/give/" },
+      { label: "The record", href: "https://theentheosproject.github.io/changelog-astro-public/" },
+      { label: "On GitHub", href: "https://github.com/theentheosproject" },
+    ],
+  },
+
   /** The rooms of this site, in the bar. */
   nav: { label: "Rooms", front: "Front door", bgd: "BGD" },
 
