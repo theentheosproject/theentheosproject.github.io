@@ -84,7 +84,7 @@ export const questions: { id: string; title: string; items: Question[] }[] = [
       {
         id: "privacy",
         ask: "What does this site keep about me?",
-        say: "No cookies, no analytics, and nothing you type leaves the page. Your own browser remembers one thing: whether the small door in the corner is open. GitHub serves these pages and keeps its own records.",
+        say: "No cookies, no analytics, and nothing you type leaves the page. Your own browser remembers one thing: whether the small door in the corner is open. The cookie at the foot of the page is a drawing: it shows that one thing, and has a button that asks this site not to remember. GitHub serves these pages and keeps its own records.",
       },
       { id: "take-it-down", ask: "Can any of this be changed or taken down?", say: "Yes. One word from him changes any page, or takes it all down." },
     ],

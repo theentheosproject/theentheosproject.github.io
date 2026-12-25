@@ -1,11 +1,19 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import localFont from "next/font/local";
 import Companion from "@/components/Companion";
 import Crisis from "@/components/Crisis";
+import FootBar from "@/components/FootBar";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import { remembers } from "@/data/remembers";
 import { site } from "@/data/site";
+/* The cookie, up and down, and the bar at the foot: copied unchanged from my-template patterns/the-cookie and
+   patterns/up-and-down. Their colours are set at the end of globals.css. */
+import "../styles/cookie.css";
+import "../styles/nav.css";
+import "../styles/bar.css";
 import "./globals.css";
 
 /* Both typefaces are files in this repository (src/fonts, with their licences), served from this site itself.
@@ -47,6 +55,10 @@ const tone = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang={site.language} className={`${text.variable} ${his.variable}`} style={tone}>
+      <head>
+        {/* The cookie in the corner: what this site keeps on a device, from src/data/remembers.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: `window.REMEMBERS=${JSON.stringify(remembers)};` }} />
+      </head>
       <body>
         <a href="#main" className="skip">
           {site.ui.skip}
@@ -56,6 +68,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <main id="main">{children}</main>
         <SiteFooter />
         <Companion />
+        <FootBar />
+        <Script src="/nav/nav.js" strategy="afterInteractive" data-into=".foot-bar" data-line=".foot-bar" />
+        <Script src="/cookie/cookie.js" strategy="afterInteractive" />
       </body>
     </html>
   );
